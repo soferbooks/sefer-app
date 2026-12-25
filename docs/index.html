@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make a sefer for your phone – Sofer</title><meta name="description" content="Choose a sefer, its mefarshim and a translation, and get one file that works on any phone with no internet. Free.">
+<style>
+:root{--bg:#faf7f0;--ink:#1c2230;--soft:#5f6470;--line:#ddd5c4;--blue:#1f3468;--gold:#8a6a1f;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#15171c;--ink:#e8e6e1;--soft:#a5a8b0;--line:#363a44;--blue:#a9bff0;--gold:#d5b566;--card:#1e2128}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",sans-serif}
+.top,main,footer{max-width:46rem;margin:auto;padding:0 18px}.top{display:flex;justify-content:space-between;align-items:center;padding-top:14px}.top a{color:var(--blue);font-weight:700;text-decoration:none;letter-spacing:.06em}
+h1{font:700 2rem/1.2 Georgia,"Frank Ruhl Libre",serif;color:var(--blue);margin:1.4rem 0 .3rem}main>p{color:var(--soft);margin:.2rem 0 1.4rem;max-width:36rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}h2{font-size:1.1rem;margin:0 0 .7rem;color:var(--blue)}h2 small{font-weight:400;color:var(--soft);margin-inline-start:.4em}
+button,select,input[type=search]{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:0 14px}input[type=search]{width:100%}button{cursor:pointer}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.chips button[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.list{max-height:19rem;overflow:auto;border:1px solid var(--line);border-radius:9px;margin-top:10px}.list button,.list label{display:flex;gap:10px;align-items:center;width:100%;min-height:46px;padding:6px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:start;background:none}.list>:last-child{border-bottom:0}.list .he{margin-inline-start:auto;font-family:"Vilna Sofer",serif;font-size:1.15em}.list small{color:var(--soft)}.list input{width:20px;height:20px;flex:none}.list label span:not(.he){min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px}.row label{display:flex;flex-direction:column;gap:4px;flex:1 1 13rem;font-size:.92rem;color:var(--soft);min-width:0}.row select{font-size:1rem;color:var(--ink);width:100%}
+label.tick{display:flex;gap:10px;align-items:center;min-height:44px}label.tick input{width:20px;height:20px;flex:none}
+#try{direction:rtl;border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px;text-align:center}#try p{margin:0;font-size:1.6rem;line-height:1.6}#try p+p{font-size:1.15rem}
+.go{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.go button{font-weight:600}.main{background:var(--blue)!important;color:var(--bg)!important;border-color:var(--blue)!important;padding:0 22px!important}.go span{color:var(--soft);font-size:.95rem}button:disabled{opacity:.5;cursor:default}
+.picked{display:flex;justify-content:space-between;align-items:center;gap:12px}.picked b{font-size:1.15rem}footer{color:var(--soft);font-size:.9rem;padding-bottom:3rem}footer a{color:var(--blue)}.hint{color:var(--soft);font-size:.92rem;margin:.6rem 0 0}
+</style></head><body>
+<div class="top"><a href="https://soferbooks.com">SOFER</a><button id="lang" type="button"></button></div>
+<main><h1 data-s="title"></h1><p data-s="sub"></p>
+<section><h2 data-s="s1"></h2><div id="pick"><input id="q" type="search" autocomplete="off"><div class="chips" id="shelves" style="margin-top:10px"></div><div class="list" id="books" hidden></div></div><div class="picked" id="picked" hidden><b id="name"></b><button id="other" type="button" data-s="other"></button></div></section>
+<div id="rest" hidden>
+<section id="comms"><h2><span data-s="s2"></span><small id="count"></small></h2><input id="cq" type="search" autocomplete="off"><div class="list" id="clist"></div></section>
+<section id="trans"><h2 data-s="s3"></h2><div class="list" id="tlist" style="margin-top:0"></div><label class="tick" id="ctbox"><input type="checkbox" id="ct"><span data-s="ct"></span></label></section>
+<section><h2 data-s="s4"></h2><div class="row"><label><span data-s="font"></span><select id="font"></select></label><label><span data-s="cfont"></span><select id="cfont"></select></label><label><span data-s="place"></span><select id="place"><option value="foot"></option><option value="under"></option></select></label></div><div id="try"><p>בְּרֵאשִׁית בָּרָא אֱלֹהִים</p><p>אמר רבי יצחק לא היה צריך להתחיל את התורה</p></div><p class="hint" data-s="later"></p></section>
+<section><div class="go"><button class="main" id="get" type="button" data-s="get"></button><button id="read" type="button" data-s="read"></button><span id="say" role="status"></span></div><p class="hint" data-s="how"></p></section>
+</div></main>
+<footer><p data-s="free"></p><p><a href="https://soferbooks.com" data-s="print"></a></p></footer>
+<script src="maker.js"></script></body></html>
