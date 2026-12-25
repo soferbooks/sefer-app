@@ -1,0 +1,24 @@
+// Search inside a book, the same in the books' own pages and in the files made here. Nikud, ta'amim, quotation marks and capitals do not matter.
+// X = {items: a selector of the pieces searched, kind(el): what it is ("Text", "Rashi" ...), at(el): its place in words, go(el): brings it to the screen and gives the element shown, ui, shut}
+function Find(X){var d=document,w=window,he=X.ui==="he",I=null,R=[],pick="",W=he?{s:"חיפוש",ph:"חיפוש בספר",all:"הכול",no:"לא נמצא.",n:function(n){return n===1?"תוצאה אחת":n+" תוצאות"},more:"עוד תוצאות",near:"הצירוף לא נמצא; אלה המקומות שבהם נמצאות כל המילים."}
+:{s:"Search",ph:"Search this sefer",all:"All",no:"Nothing found.",n:function(n){return n===1?"1 place":n+" places"},more:"More results",near:"Not found as one phrase. These places have all of the words."};
+function el(t,c,x){var e=d.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;if(t==="button")e.type="button";return e}
+function one(c){if(/[\u0591-\u05bd\u05bf-\u05c7\u200c-\u200f\u2060-\u2069\u0300-\u036f"'\u05f3\u05f4\u2018-\u201f`]/.test(c))return"";if(/[\s\u05be\u05c0\u2010-\u2015\-.,:;!?()\[\]\u2026]/.test(c))return" ";return c.normalize("NFD").replace(/[\u0300-\u036f\u05b0-\u05c7]/g,"").toLowerCase()}
+var C={};function norm(t,map){var o="",i=0,sp=true;for(;i<t.length;i++){var c=t[i],x=c in C?C[c]:(C[c]=one(c));if(!x)continue;if(x===" "){if(sp)continue;sp=true}else sp=false;for(var k=0;k<x.length;k++){o+=x[k];if(map)map.push(i)}}return o}
+function build(){if(I)return;I=[];[].forEach.call(d.querySelectorAll(X.items),function(e){var t=e.textContent;if(t.trim())I.push({e:e,n:norm(t),k:X.kind(e)})})}
+var S=el("div","fd"),B=el("div"),F=el("form"),Q=el("input"),G=el("button","",W.s),N=el("nav"),O=el("div");S.id="fd";S.hidden=true;B.dir=he?"rtl":"ltr";Q.type="search";Q.dir="auto";Q.placeholder=W.ph;Q.setAttribute("aria-label",W.ph);Q.autocomplete="off";G.type="submit";O.setAttribute("aria-live","polite");F.append(Q,G);B.append(F,N,O);S.append(B);d.body.append(S);
+var q="",words=[];
+function run(){build();q=norm(Q.value).trim();pick="";R=[];words=[];N.textContent=O.textContent="";if(q.length<2)return;R=I.filter(function(x){return x.n.indexOf(q)>=0});words=[q];
+if(!R.length&&q.indexOf(" ")>0){words=q.split(" ");R=I.filter(function(x){return words.every(function(y){return x.n.indexOf(y)>=0})})}show(40)}
+function snip(x){var t=x.e.textContent,m=[],n=norm(t,m),i=n.indexOf(words[0]),a=m[i],b=m[i+words[0].length-1]+1,s=el("span");while(b<t.length&&/[\u0591-\u05c7]/.test(t[b]))b++;s.dir="auto";
+var f=Math.max(0,a-45),g=Math.min(t.length,b+60);while(f>0&&!/\s/.test(t[f-1]))f--;while(g<t.length&&!/\s/.test(t[g]))g++;s.append((f?"… ":"")+t.slice(f,a),el("mark","",t.slice(a,b)),t.slice(b,g)+(g<t.length?" …":""));return s}
+function show(most){N.textContent=O.textContent="";var c={};R.forEach(function(x){c[x.k]=(c[x.k]||0)+1});var ks=Object.keys(c);if(ks.length>1)[""].concat(ks).forEach(function(k){var b=el("button","",(k||W.all)+" "+(k?c[k]:R.length));b.setAttribute("aria-pressed",k===pick);b.onclick=function(){pick=k;show(40)};N.append(b)});
+var L=R.filter(function(x){return !pick||x.k===pick});O.append(el("small","",L.length?W.n(L.length)+(words.length>1?". "+W.near:""):W.no));
+L.slice(0,most).forEach(function(x){var b=el("button","hit");b.append(el("b","",X.at(x.e)+(ks.length>1||x.k!==X.main?" · "+x.k:"")),snip(x));b.onclick=function(){S.hidden=true;light(X.go(x.e,/[a-z]/i.test(q)))};O.append(b)});
+if(L.length>most){var m=el("button","",W.more);m.onclick=function(){show(most+100)};O.append(m)}}
+function light(e){if(!e)return;setTimeout(function(){if(typeof e==="function")e=e();if(!e||!w.CSS||!CSS.highlights||!w.Highlight)return;var t="",P=[],k=d.createTreeWalker(e,4),z;while(z=k.nextNode()){for(var i=0;i<z.data.length;i++)P.push([z,i]);t+=z.data}var m=[],n=norm(t,m),rs=[];
+words.forEach(function(y){for(var i=n.indexOf(y);i>=0;i=n.indexOf(y,i+y.length)){var a=P[m[i]],b=P[m[i+y.length-1]],r=d.createRange();r.setStart(a[0],a[1]);r.setEnd(b[0],b[1]+1);rs.push(r)}});if(!rs.length)return;CSS.highlights.set("sofer",new Highlight(...rs));
+var L=e.closest("#layer"),c=rs[0].getBoundingClientRect();if(L){var l=L.getBoundingClientRect();if(c.top<l.top||c.bottom>l.bottom)L.scrollTop+=c.top-l.top-30}else{var f=d.getElementById("foot"),low=w.innerHeight-(f&&!f.hidden?f.offsetHeight:0);if(c.bottom>low-20||c.top<60)w.scrollBy(0,c.top-150)}},420)}
+F.onsubmit=function(e){e.preventDefault();run();Q.blur()};var T;Q.oninput=function(){clearTimeout(T);T=setTimeout(run,350)};S.onclick=function(e){if(e.target===S)S.hidden=true};w.addEventListener("keydown",function(e){if(e.key==="Escape")S.hidden=true});
+var M=d.getElementById("fb");M.setAttribute("aria-label",W.s);M.onclick=function(){var h=S.hidden;X.shut();S.hidden=!h;if(h){Q.focus();Q.select()}};
+return function(){S.hidden=true}}

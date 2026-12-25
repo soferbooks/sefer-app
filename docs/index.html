@@ -16,7 +16,9 @@ label.tick{display:flex;gap:10px;align-items:center;min-height:44px}label.tick i
 #try{direction:rtl;border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px;text-align:center}#try p{margin:0;font-size:1.6rem;line-height:1.6}#try p+p{font-size:1.15rem}
 .go{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.go button{font-weight:600}.main{background:var(--blue)!important;color:var(--bg)!important;border-color:var(--blue)!important;padding:0 22px!important}.go span{color:var(--soft);font-size:.95rem}button:disabled{opacity:.5;cursor:default}
 .picked{display:flex;justify-content:space-between;align-items:center;gap:12px}.picked b{font-size:1.15rem}footer{color:var(--soft);font-size:.9rem;padding-bottom:3rem}footer a{color:var(--blue)}.hint{color:var(--soft);font-size:.92rem;margin:.6rem 0 0}
-</style></head><body>
+#wait{display:none;text-align:center;padding-top:40vh;color:var(--soft)}.live body>*{display:none!important}.live #wait{display:block!important}
+</style><script>if(/[?&]s=/.test(location.search))document.documentElement.classList.add("live")</script></head><body>
+<p id="wait" role="status"></p>
 <div class="top"><a href="https://soferbooks.com">SOFER</a><button id="lang" type="button"></button></div>
 <main><h1 data-s="title"></h1><p data-s="sub"></p>
 <section><h2 data-s="s1"></h2><div id="pick"><input id="q" type="search" autocomplete="off"><div class="chips" id="shelves" style="margin-top:10px"></div><div class="list" id="books" hidden></div></div><div class="picked" id="picked" hidden><b id="name"></b><button id="other" type="button" data-s="other"></button></div></section>
@@ -24,7 +26,7 @@ label.tick{display:flex;gap:10px;align-items:center;min-height:44px}label.tick i
 <section id="comms"><h2><span data-s="s2"></span><small id="count"></small></h2><input id="cq" type="search" autocomplete="off"><div class="list" id="clist"></div></section>
 <section id="trans"><h2 data-s="s3"></h2><div class="list" id="tlist" style="margin-top:0"></div><label class="tick" id="ctbox"><input type="checkbox" id="ct"><span data-s="ct"></span></label></section>
 <section><h2 data-s="s4"></h2><div class="row"><label><span data-s="font"></span><select id="font"></select></label><label><span data-s="cfont"></span><select id="cfont"></select></label><label><span data-s="place"></span><select id="place"><option value="foot"></option><option value="under"></option></select></label></div><div id="try"><p>בְּרֵאשִׁית בָּרָא אֱלֹהִים</p><p>אמר רבי יצחק לא היה צריך להתחיל את התורה</p></div><p class="hint" data-s="later"></p></section>
-<section><div class="go"><button class="main" id="get" type="button" data-s="get"></button><button id="read" type="button" data-s="read"></button><span id="say" role="status"></span></div><p class="hint" data-s="how"></p></section>
+<section><div class="go"><button class="main" id="get" type="button" data-s="get"></button><button id="read" type="button" data-s="read"></button><button id="copy" type="button" data-s="copy"></button><span id="say" role="status"></span></div><p class="hint" data-s="how"></p></section>
 </div></main>
 <footer><p data-s="free"></p><p><a href="https://soferbooks.com" data-s="print"></a></p></footer>
 <script src="maker.js"></script></body></html>

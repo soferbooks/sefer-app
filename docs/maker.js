@@ -2,27 +2,28 @@
 const $ = i => document.getElementById(i), esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const WORDS = {
   en: {
-    title: "Make a sefer for your phone", sub: "Choose a sefer, its mefarshim and a translation. You get one file that opens on any phone, works with no internet, keeps your place, and lets you add bookmarks and notes.",
+    title: "Make a sefer for your phone", sub: "Choose a sefer, its mefarshim and a translation. You get one file that opens on any phone, works with no internet, keeps your place, and lets you search and add bookmarks and notes.",
     s1: "Choose the sefer", s2: "Mefarshim", s3: "Translation", s4: "Look", other: "Choose another", find: "Search by name", findC: "Search the mefarshim", chosen: n => n ? `${n} chosen` : "none chosen",
     ct: "Add the English of the mefarshim that have one", font: "Font of the text", cfont: "Font of the mefarshim", place: "Where the mefarshim stand", foot: "At the bottom of the screen", under: "Under each piece of text",
-    later: "All of this can also be changed later, inside the file.", get: "Download the file", read: "Open it here", how: "Send the file by WhatsApp or email like any document. On an iPhone, open it in Safari for all the buttons.",
+    later: "All of this can also be changed later, inside the file.", get: "Download the file", read: "Open it online", copy: "Copy its link", copied: "Link copied.", opening: "Opening…", how: "Online, the sefer has a link of its own and always shows our latest text; once opened it also works with no internet. The file is for sending or keeping: send it by WhatsApp or email like any document, and it stays as it is. On an iPhone, open it in Safari for all the buttons.",
     free: "Free to use and share, under CC BY-SA 4.0; each text's edition is listed at the end of the file. Not every text has been checked by a person, so there may be mistakes.", print: "Want it as a printed book? soferbooks.com",
     size: m => `About ${m} MB`, big: " – large; choosing fewer mefarshim opens faster on a phone", making: "Putting it together…", ready: "Done. The file is in your downloads.", failed: "That did not work. Check the internet connection and try again.", none: "No translation of this sefer yet.", noneFound: "Nothing found by that name.", part: p => `, ${p}% of the sefer`, withEn: "with English", lang: "עברית",
-    r: { contents: "Contents", choices: "Choices", where: "Where the mefarshim stand", mef: "Mefarshim", trans: "Translation", text: "Text", noTrans: "None", ofText: "Of the text", ofMef: "Of mefarshim", he: "Hebrew only", both: "Hebrew and English", en: "English where there is", font: "Text font", cfont: "Mefarshim font", nikud: "Nikud", taamim: "Ta'amim", smaller: "Smaller", larger: "Larger", all: "Together", none: "Nothing here on the lines on the screen.", drag: "Drag up or down: more or less room for the mefarshim", made: "Made with Sofer (soferbooks.com). Free to share under CC BY-SA 4.0." }
+    r: { file: "This sefer", dl: "Download to keep or send", copy: "Copy its link", copied: "Copied", newest: "Open the newest version online", contents: "Contents", choices: "Choices", where: "Where the mefarshim stand", mef: "Mefarshim", trans: "Translation", text: "Text", noTrans: "None", ofText: "Of the text", ofMef: "Of mefarshim", he: "Hebrew only", both: "Hebrew and English", en: "English where there is", font: "Text font", cfont: "Mefarshim font", nikud: "Nikud", taamim: "Ta'amim", smaller: "Smaller", larger: "Larger", all: "Together", none: "Nothing here on the lines on the screen.", drag: "Drag up or down: more or less room for the mefarshim", made: "Made with Sofer (soferbooks.com). Free to share under CC BY-SA 4.0." }
   },
   he: {
-    title: "ספר לטלפון", sub: "בוחרים ספר, מפרשים ותרגום, ומקבלים קובץ אחד שנפתח בכל טלפון, עובד בלי אינטרנט, זוכר היכן עצרתם ומאפשר להוסיף סימניות והערות.",
+    title: "ספר לטלפון", sub: "בוחרים ספר, מפרשים ותרגום, ומקבלים קובץ אחד שנפתח בכל טלפון, עובד בלי אינטרנט, זוכר היכן עצרתם ומאפשר לחפש ולהוסיף סימניות והערות.",
     s1: "בחירת הספר", s2: "מפרשים", s3: "תרגום", s4: "מראה", other: "ספר אחר", find: "חיפוש לפי שם", findC: "חיפוש במפרשים", chosen: n => n ? `נבחרו ${n}` : "לא נבחרו",
     ct: "להוסיף תרגום אנגלי למפרשים שיש להם", font: "גופן הספר", cfont: "גופן המפרשים", place: "מקום המפרשים", foot: "בתחתית המסך", under: "מתחת לכל קטע",
-    later: "את כל אלה אפשר לשנות גם אחר כך, בתוך הקובץ.", get: "הורדת הקובץ", read: "פתיחה כאן", how: "שולחים את הקובץ בוואטסאפ או בדוא״ל ככל מסמך. באייפון יש לפתוח אותו בספארי כדי שכל הכפתורים יעבדו.",
+    later: "את כל אלה אפשר לשנות גם אחר כך, בתוך הקובץ.", get: "הורדת הקובץ", read: "פתיחה ברשת", copy: "העתקת הקישור", copied: "הקישור הועתק.", opening: "נפתח…", how: "ברשת יש לספר קישור משלו, והוא מציג תמיד את הטקסט המעודכן; אחרי פתיחה אחת הוא עובד גם בלי אינטרנט. הקובץ נועד לשליחה ולשמירה: שולחים אותו בוואטסאפ או בדוא״ל ככל מסמך, והוא נשאר כמות שהוא. באייפון יש לפתוח אותו בספארי כדי שכל הכפתורים יעבדו.",
     free: "חופשי לשימוש ולהפצה לפי CC BY-SA 4.0; מהדורת כל טקסט רשומה בסוף הקובץ. לא כל הטקסטים נבדקו בידי אדם, ולכן ייתכנו טעויות.", print: "רוצים אותו כספר מודפס? soferbooks.com",
     size: m => `כ־${m} מ״ב`, big: " – גדול; פחות מפרשים ייפתחו מהר יותר בטלפון", making: "הקובץ בהכנה…", ready: "מוכן. הקובץ נמצא בהורדות.", failed: "הפעולה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.", none: "אין עדיין תרגום לספר זה.", noneFound: "לא נמצא ספר בשם זה.", part: p => `, ${p}% מהספר`, withEn: "עם אנגלית", lang: "English",
-    r: { contents: "תוכן", choices: "אפשרויות", where: "מקום המפרשים", mef: "מפרשים", trans: "תרגום", text: "הטקסט", noTrans: "בלי תרגום", ofText: "של הספר", ofMef: "של המפרשים", he: "עברית בלבד", both: "עברית ואנגלית", en: "אנגלית היכן שיש", font: "גופן הספר", cfont: "גופן המפרשים", nikud: "ניקוד", taamim: "טעמים", smaller: "להקטין", larger: "להגדיל", all: "ביחד", none: "אין כאן פירוש על השורות שעל המסך.", drag: "גררו למעלה או למטה: יותר או פחות מקום למפרשים", made: "נעשה בעזרת Sofer (soferbooks.com). חופשי להפצה לפי CC BY-SA 4.0." }
+    r: { file: "הספר הזה", dl: "הורדה לשמירה ולשליחה", copy: "העתקת הקישור", copied: "הועתק", newest: "פתיחת הגרסה המעודכנת ברשת", contents: "תוכן", choices: "אפשרויות", where: "מקום המפרשים", mef: "מפרשים", trans: "תרגום", text: "הטקסט", noTrans: "בלי תרגום", ofText: "של הספר", ofMef: "של המפרשים", he: "עברית בלבד", both: "עברית ואנגלית", en: "אנגלית היכן שיש", font: "גופן הספר", cfont: "גופן המפרשים", nikud: "ניקוד", taamim: "טעמים", smaller: "להקטין", larger: "להגדיל", all: "ביחד", none: "אין כאן פירוש על השורות שעל המסך.", drag: "גררו למעלה או למטה: יותר או פחות מקום למפרשים", made: "נעשה בעזרת Sofer (soferbooks.com). חופשי להפצה לפי CC BY-SA 4.0." }
   }
 };
 let ui = "en", W = WORDS.en, all = null, fonts = null, shelf = "", book = null, meta = null, chosen = new Set(), trans = new Set(), made = null;
-try { ui = localStorage.getItem("sofer:make:ui") || (navigator.language.startsWith("he") ? "he" : "en"); } catch { }
-const load = async p => { const r = await fetch(p); if (!r.ok) throw Error(p); return r; };
+try { ui = new URLSearchParams(location.search).get("ui") || localStorage.getItem("sofer:make:ui") || (navigator.language.startsWith("he") ? "he" : "en"); } catch { }
+const loaded = ["./", "maker.js"];
+const load = async p => { loaded.push(p); const r = await fetch(p, { cache: "no-cache" }); if (!r.ok) throw Error(p); return r; };
 const unzip = async p => JSON.parse(await new Response((await load(p)).body.pipeThrough(new DecompressionStream("gzip"))).text());
 const bare = t => t.toLowerCase().replace(/[\u0591-\u05c7'"׳״`’.,]/g, "").replace(/ch|kh/g, "h").replace(/th|s/g, "t").replace(/k|q/g, "c").replace(/tz|z/g, "z").replace(/v|w/g, "b").replace(/(.)\1/g, "$1");
 const bones = t => t.replace(/[aeiouyיו ]/g, "").replace(/(.)\1+/g, "$1");
@@ -75,10 +76,39 @@ async function open(slug) {
   trans = new Set(); $("cq").value = ""; $("pick").hidden = true; $("picked").hidden = $("rest").hidden = false; made = null;
   history.replaceState(null, "", "#" + slug); words();
 }
-const Z = "dir=\"rtl\"";
+const tag = x => ((x.en || x.name).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40)) || "x";
+// (a sefer's own link: the names, not their numbers, so that it holds when the texts are prepared anew)
+function link() {
+  const p = new URLSearchParams({ s: book[0] }), v = i => $(i).value;
+  if (chosen.size) p.set("m", [...chosen].sort((a, b) => a - b).map(i => tag(meta.comms[i])).join("."));
+  if (trans.size) p.set("t", [...trans].sort((a, b) => a - b).map(i => tag(meta.trans[i])).join("."));
+  if ($("ct").checked) p.set("en", 1);
+  if (v("place") !== "foot") p.set("p", v("place"));
+  if (v("font") !== fonts[0][0]) p.set("f", v("font"));
+  if (v("cfont") !== fonts[0][0]) p.set("cf", v("cfont"));
+  if (ui === "he") p.set("ui", "he");
+  return location.origin + location.pathname + "?" + p;
+}
+const fileName = () => { const who = [...chosen].sort((x, y) => x - y).map(i => meta.comms[i].en); return (book[2] + (who.length ? " - " + (who.length < 4 ? who.join(", ") : who.length + " mefarshim") : "") + ".html").replace(/[\\/:*?"<>|]/g, ""); };
+// a sefer's link opened: put together from the texts as they are now, and read here
+async function live(p) {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });
+  if (p.get("ui") === "he" || p.get("ui") === "en") ui = p.get("ui"); else ui = "en";
+  W = WORDS[ui]; $("wait").textContent = W.opening;
+  book = all.books.find(b => b[0] === p.get("s")); if (!book) throw Error("no such sefer");
+  meta = await (await load(`d/${book[0]}/meta.json`)).json();
+  const pick = (k, list) => new Set((p.get(k) || "").split(".").filter(Boolean).map(x => list.findIndex(c => tag(c) === x)).filter(i => i >= 0));
+  chosen = pick("m", meta.comms); trans = pick("t", meta.trans); $("ct").checked = p.get("en") === "1";
+  for (const [k, i] of [["p", "place"], ["f", "font"], ["cf", "cfont"]]) if ([...$(i).options].some(o => o.value === p.get(k))) $(i).value = p.get(k);
+  const t = await make();
+  window.SEFER = { blob: new Blob([t], { type: "text/html;charset=utf-8" }), name: fileName() };
+  // (what came before the worker was there: kept too, so that the first opening is enough to read without internet)
+  if (window.caches) caches.open("sefer-app").then(c => Promise.all([...new Set(loaded)].map(async p => { const u = new URL(p, location.origin + location.pathname).href; if (!await c.match(u)) await c.add(u); }))).catch(() => { });
+  document.open(); document.write(t); document.close();
+}
 async function make() {
   const dir = `d/${book[0]}/`, cs = [...chosen].sort((a, b) => a - b), ts = [...trans].sort((a, b) => a - b), ct = $("ct").checked, L = W.r;
-  const [text, intro, css, mcss, mjs, js, ...rest] = await Promise.all([unzip(dir + "text.gz"), meta.intro ? unzip(dir + "intro.gz") : [], load("reader.css").then(r => r.text()), load("marks.css").then(r => r.text()), load("marks.js").then(r => r.text()), load("reader.js").then(r => r.text()),
+  const [text, intro, css, mcss, mjs, fcss, fjs, js, ...rest] = await Promise.all([unzip(dir + "text.gz"), meta.intro ? unzip(dir + "intro.gz") : [], load("reader.css").then(r => r.text()), load("marks.css").then(r => r.text()), load("marks.js").then(r => r.text()), load("find.css").then(r => r.text()), load("find.js").then(r => r.text()), load("reader.js").then(r => r.text()),
     ...cs.map(i => unzip(`${dir}c${i}.gz`)), ...cs.map(i => ct && meta.comms[i].tr ? unzip(`${dir}e${i}.gz`) : null), ...ts.map(i => unzip(dir + meta.trans[i].f))]);
   const C = rest.slice(0, cs.length), E = rest.slice(cs.length, 2 * cs.length), T = rest.slice(2 * cs.length), names = cs.map(i => meta.comms[i].he), out = [], toc = [];
   let part = "", pn = 0, open = false;
@@ -102,35 +132,29 @@ async function make() {
   const off = cs.map((_, n) => `.no${n} .c${n}{display:none}`).join("") + `.tr{display:none}` + ts.map((_, n) => `.t${n} .tr${n}{display:block}`).join("");
   const nikud = /[\u05b0-\u05bb]/.test(main.slice(0, 2e5)), taamim = /[\u0591-\u05ae]/.test(main.slice(0, 2e5));
   const sources = [meta.source, ...cs.flatMap((i, n) => [`${meta.comms[i].en}: ${meta.comms[i].source}`, ...(E[n] ? [`${meta.comms[i].en}, English: ${meta.comms[i].tr.source}`] : [])]), ...ts.map(i => meta.trans[i].source)];
-  const id = [book[0], ...cs, "t", ...ts].join("-"), hd = ui === "he" ? "rtl" : "ltr", sub = names.length ? "עם " + (names.length < 5 ? names.join(", ").replace(/, ([^,]*)$/, " ו$1") : `${names.length} מפרשים`) : "";
-  const BOOK = { id, book: book[0], ui, comms: names, tr: ts.map(i => meta.trans[i].name), font: $("font").value, cfont: $("cfont").value, place: $("place").value, ct: has ? 1 : 0 };
+  const id = [book[0], ...cs.map(i => tag(meta.comms[i])), "t", ...ts.map(i => tag(meta.trans[i]))].join("-"), hd = ui === "he" ? "rtl" : "ltr", sub = names.length ? "עם " + (names.length < 5 ? names.join(", ").replace(/, ([^,]*)$/, " ו$1") : `${names.length} מפרשים`) : "";
+  const BOOK = { id, book: book[0], ui, link: link(), words: [L.text], comms: names, tr: ts.map(i => meta.trans[i].name), font: $("font").value, cfont: $("cfont").value, place: $("place").value, ct: has ? 1 : 0 };
   return `<!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(book[2])}</title><style>${faces}${css}${mcss}${off}</style></head><body class="under ct${has ? 1 : 0}${ts.length ? " t0" : ""}">
-<div id="bar"><button id="go" type="button" aria-label="${L.contents}">☰</button><p><small>${esc(book[1])}</small><b id="at"></b></p><span><button id="mk" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button id="opt" type="button" aria-label="${L.choices}">⚙</button></span></div>
+<title>${esc(book[2])}</title><style>${faces}${css}${mcss}${fcss}${off}</style></head><body class="under ct${has ? 1 : 0}${ts.length ? " t0" : ""}">
+<div id="bar"><span><button id="go" type="button" aria-label="${L.contents}">☰</button><button id="fb" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></span><p><small>${esc(book[1])}</small><b id="at"></b></p><span><button id="mk" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button id="opt" type="button" aria-label="${L.choices}">⚙</button></span></div>
 <header><h1>${esc(book[1])}</h1>${sub ? `<p>${esc(sub)}</p>` : ""}</header>
 ${intros.map(([h, ps]) => `<section class="intro"><h2>${esc(h)}</h2>${paras(ps)}</section>`).join("")}<main>${main}</main>
 <footer dir="ltr"><p>${sources.map(esc).join("<br>")}</p><p dir="${hd}">${L.made}</p></footer>
 <div id="foot" hidden><div id="grip" role="separator" aria-orientation="horizontal" aria-label="${L.drag}" tabindex="0"><div id="tabs" role="tablist">${names.length > 1 ? `<button type="button" role="tab" data-t="-1">${L.all}</button>` : ""}${names.map((x, n) => `<button type="button" role="tab" data-t="${n}">${esc(x)}</button>`).join("")}</div></div><div id="layer" data-none="${L.none}"></div></div>
 <div id="panel" class="sheet" hidden><div>${toc.join("")}</div></div>
-<div id="set" class="sheet" hidden><div dir="${hd}">${names.length ? `<h5>${L.where}</h5><button type="button" data-place="foot">${W.foot}</button><button type="button" data-place="under">${W.under}</button><h5>${L.mef}</h5>${names.map((x, n) => `<label><input type="checkbox" data-on="${n}"><span lang="he">${esc(x)}</span></label>`).join("")}` : ""}
+<div id="set" class="sheet" hidden><div dir="${hd}"><h5>${L.file}</h5><button type="button" id="dl" data-live="1" hidden>${L.dl}</button><button type="button" id="cp" data-live="1" data-done="${L.copied}" hidden>${L.copy}</button><a class="long" data-live="0" href="${esc(link())}">${L.newest}</a>${names.length ? `<h5>${L.where}</h5><button type="button" data-place="foot">${W.foot}</button><button type="button" data-place="under">${W.under}</button><h5>${L.mef}</h5>${names.map((x, n) => `<label><input type="checkbox" data-on="${n}"><span lang="he">${esc(x)}</span></label>`).join("")}` : ""}
 ${ts.length || has ? `<h5>${L.trans}</h5>` : ""}${ts.length ? `<label><span>${L.ofText}</span><select data-k="tr">${opt(L.noTrans, -1)}${ts.map((i, n) => opt(meta.trans[i].name, n)).join("")}</select></label>` : ""}${has ? `<label><span>${L.ofMef}</span><select data-k="ct">${opt(L.he, 0)}${opt(L.both, 1)}${opt(L.en, 2)}</select></label>` : ""}
 <h5>${L.text}</h5><button type="button" data-size="-0.1" aria-label="${L.smaller}">A−</button><button type="button" data-size="0.1" aria-label="${L.larger}">A+</button><label><span>${L.font}</span><select data-k="font">${fonts.map(f => opt(f[fi], f[0])).join("")}</select></label>${names.length ? `<label><span>${L.cfont}</span><select data-k="cfont">${fonts.map(f => opt(f[fi], f[0])).join("")}</select></label>` : ""}${nikud ? `<label><input type="checkbox" data-k="nikud"> ${L.nikud}</label>` : ""}${taamim ? `<label><input type="checkbox" data-k="taamim"> ${L.taamim}</label>` : ""}</div></div>
-<script>var BOOK=${JSON.stringify(BOOK).replace(/</g, "\\u003c")};${mjs}${js}</script></body></html>
+<script>var BOOK=${JSON.stringify(BOOK).replace(/</g, "\\u003c")};${mjs}${fjs}${js}</script></body></html>
 `;
 }
-async function give(open) {
-  const tab = open ? window.open("", "_blank") : null;      // (opened at the click itself: a browser refuses it later)
-  $("get").disabled = $("read").disabled = true; say(W.making);
+async function give() {
+  $("get").disabled = true; say(W.making);
   try {
-    const t = await make(), url = URL.createObjectURL(new Blob([t], { type: "text/html;charset=utf-8" }));
-    if (tab) { tab.location = url; say(); }
-    else {
-      const a = document.createElement("a"), who = [...chosen].sort((x, y) => x - y).map(i => meta.comms[i].en);
-      a.href = url; a.download = (book[2] + (who.length ? " - " + (who.length < 4 ? who.join(", ") : who.length + " mefarshim") : "") + ".html").replace(/[\\/:*?"<>|]/g, ""); document.body.append(a); a.click(); a.remove(); say(W.ready);
-    }
-  } catch (e) { console.error(e); if (tab) tab.close(); say(W.failed); }
-  $("get").disabled = $("read").disabled = false;
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([await make()], { type: "text/html;charset=utf-8" })); a.download = fileName(); document.body.append(a); a.click(); a.remove(); say(W.ready);
+  } catch (e) { console.error(e); say(W.failed); }
+  $("get").disabled = false;
 }
 function sample() { const [a, b] = $("try").children; a.style.fontFamily = `"${$("font").value}"`; b.style.fontFamily = `"${$("cfont").value}"`; }
 $("lang").onclick = () => { ui = ui === "en" ? "he" : "en"; try { localStorage.setItem("sofer:make:ui", ui); } catch { } words(); };
@@ -140,13 +164,15 @@ $("books").onclick = e => { const b = e.target.closest("[data-b]"); if (b) open(
 $("other").onclick = () => { meta = book = null; $("pick").hidden = false; $("picked").hidden = $("rest").hidden = true; history.replaceState(null, "", location.pathname); $("q").focus(); };
 $("clist").onchange = e => { const i = +e.target.value; e.target.checked ? chosen.add(i) : chosen.delete(i); $("count").textContent = W.chosen(chosen.size); translations(); say(); };
 $("tlist").onchange = e => { const i = +e.target.value; e.target.checked ? trans.add(i) : trans.delete(i); if (e.target.checked && !$("ctbox").hidden && meta.trans[i].lang === "en") $("ct").checked = true; say(); };
-$("ct").onchange = () => say(); $("font").onchange = $("cfont").onchange = sample; $("get").onclick = () => give(false); $("read").onclick = () => give(true);
+$("ct").onchange = () => say(); $("font").onchange = $("cfont").onchange = sample; $("get").onclick = give; $("read").onclick = () => window.open(link(), "_blank");
+$("copy").onclick = () => navigator.clipboard.writeText(link()).then(() => say(W.copied)).catch(() => prompt("", link()));
 words();
 (async () => {
   try {
     [all, fonts] = await Promise.all([load("books.json").then(r => r.json()), load("fonts.json").then(r => r.json())]);
     for (const [en, , a, b] of fonts) for (const [w, x] of [[400, a], [700, b]]) { const f = new FontFace(en, `url(data:font/woff2;base64,${x}) format("woff2")`, { weight: String(w) }); document.fonts.add(f); f.load(); }
     for (const s of ["font", "cfont"]) $(s).innerHTML = fonts.map(f => `<option value="${f[0]}"></option>`).join("");
+    const p = new URLSearchParams(location.search); if (p.get("s")) return await live(p);
     words(); sample(); if (location.hash.length > 1) open(decodeURIComponent(location.hash.slice(1)));
-  } catch (e) { console.error(e); $("books").hidden = false; $("books").innerHTML = `<p class="hint" style="padding:0 12px 12px">${W.failed}</p>`; }
+  } catch (e) { console.error(e); document.documentElement.classList.remove("live"); $("books").hidden = false; $("books").innerHTML = `<p class="hint" style="padding:0 12px 12px">${W.failed}</p>`; }
 })();
