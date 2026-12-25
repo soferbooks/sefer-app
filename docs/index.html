@@ -18,7 +18,7 @@ label.tick{display:flex;gap:10px;align-items:center;min-height:44px}label.tick i
 .picked{display:flex;justify-content:space-between;align-items:center;gap:12px}.picked b{font-size:1.15rem}footer{color:var(--soft);font-size:.9rem;padding-bottom:3rem}footer a{color:var(--blue)}.hint{color:var(--soft);font-size:.92rem;margin:.6rem 0 0}
 #wait{display:none;text-align:center;padding-top:40vh;color:var(--soft)}.live body>*{display:none!important}.live #wait{display:block!important}
 /* inside a page of soferbooks.com (?embed=1): that page has the heading, and is always light */
-.embed{--bg:#faf7f0;--ink:#1c2230;--soft:#5f6470;--line:#ddd5c4;--blue:#1f3468;--gold:#8a6a1f;--card:#fff;color-scheme:light}.embed body{background:none}
+.embed{--bg:#faf7f0;--ink:#1c2230;--soft:#5f6470;--line:#ddd5c4;--blue:#1f3468;--gold:#8a6a1f;--card:#fff;color-scheme:light}.embed body{background:none;display:flow-root;overflow-y:hidden}
 .embed .top,.embed h1,.embed main>p,.embed footer{display:none}.embed main{max-width:none;padding:0}
 </style><script>if(/[?&]s=/.test(location.search))document.documentElement.classList.add("live")
 else if(/[?&]embed=1/.test(location.search)&&parent!==window){document.documentElement.classList.add("embed");addEventListener("DOMContentLoaded",function(){new ResizeObserver(function(){parent.postMessage({seferApp:Math.ceil(document.body.getBoundingClientRect().height)},"*")}).observe(document.body)})}</script></head><body>

@@ -8,7 +8,7 @@ main{font-size:calc(1.4rem*var(--z))}.v{margin:0 -6px;padding:.12em 6px;line-hei
 .n{color:var(--mark);font-weight:700;font-size:.72em}.ed{color:var(--soft);font-size:.6em}[dir=ltr] .ed{font-size:.85em}sup,sub{line-height:0;font-size:.6em}
 .tr{margin:0 0 .5em;font:.72em/1.5 Georgia,"Times New Roman",serif;color:var(--ink)}.tr[dir=rtl]{font-family:var(--f),"Noto Naskh Arabic",serif;font-size:.85em}.e{font:.88em/1.5 Georgia,"Times New Roman",serif}
 .c{font-size:.78em;line-height:1.55;margin:.2em 0 .7em;padding-inline-start:.7em;border-inline-start:2px solid var(--line)}.c .who,.note .who{color:var(--mark);font-weight:700;font-size:.85em}.c p,.note p{margin:0 0 .35em}.h{font-family:var(--g),serif}
-.foot .c{display:none}.ct0 .e{display:none}.ct2 .he .h{display:none}.intro{font-size:1.1rem}.intro h2{font-size:1.3rem}
+.v,.tr,.c p,.c .h,.c .e,.note p,.note .h,.note .e,.intro p{text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}.foot .c{display:none}.ct0 .e{display:none}.ct2 .he .h{display:none}.intro{font-size:1.1rem}.intro h2{font-size:1.3rem}
 #bar{position:fixed;inset:0 0 auto;z-index:4;height:48px;padding-inline:max(4px,calc(50vw - 21rem));display:grid;grid-template-columns:88px minmax(0,1fr) 88px;align-items:center;background:var(--bg);border-bottom:1px solid var(--line)}
 #bar p{margin:0;text-align:center;line-height:1.2}#bar small,#bar b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bar small{font-size:13px;color:var(--soft)}#bar b{font-size:17px}
 #bar button{width:44px;height:44px;border:0;background:none;color:var(--mark);font:22px/1 sans-serif}
