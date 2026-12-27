@@ -4,7 +4,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:60px}[hidden]{display:none
 body{margin:0 auto;max-width:42rem;padding:48px 16px 6rem;background:var(--bg);color:var(--ink);font:18px/1.6 var(--f),"Frank Ruhl Libre","Noto Serif Hebrew",Georgia,serif;overflow-wrap:break-word;--z:1;--f:"Vilna Sofer";--g:"Vilna Sofer"}
 header{text-align:center;padding:2rem 0 1rem}h1{font-size:2.6rem;margin:0;line-height:1.3}header p{margin:.2rem 0;font-size:1.2rem;color:var(--soft)}
 h2{text-align:center;font-size:1.7rem;margin:3rem 0 .4rem}h3{text-align:center;font-size:1.2rem;margin:1.8rem 0 .4rem;color:var(--soft)}
-main{font-size:calc(1.4rem*var(--z))}.v{margin:0 -6px;padding:.12em 6px;line-height:1.75;border-radius:6px}.foot .v{cursor:pointer}.v.now{background:var(--box)}
+main{font-size:calc(1.4rem*var(--z))}.v{margin:0 -6px;padding:.12em 6px;line-height:1.75;border-radius:6px}.foot .v{cursor:pointer}.v.now{background:var(--box)}main[dir=ltr] .v{font-size:.82em;line-height:1.6}
 .n{color:var(--mark);font-weight:700;font-size:.72em}.ed{color:var(--soft);font-size:.6em}[dir=ltr] .ed{font-size:.85em}sup,sub{line-height:0;font-size:.6em}
 .tr{margin:0 0 .5em;font:.72em/1.5 Georgia,"Times New Roman",serif;color:var(--ink)}.tr[dir=rtl]{font-family:var(--f),"Noto Naskh Arabic",serif;font-size:.85em}.e{font:.88em/1.5 Georgia,"Times New Roman",serif}
 .c{font-size:.78em;line-height:1.55;margin:.2em 0 .7em;padding-inline-start:.7em;border-inline-start:2px solid var(--line)}.c .who,.note .who{color:var(--mark);font-weight:700;font-size:.85em}.c p,.note p{margin:0 0 .35em}.h{font-family:var(--g),serif}

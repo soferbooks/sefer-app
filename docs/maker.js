@@ -71,7 +71,7 @@ function say(t) {
 async function open(slug) {
   book = all.books.find(b => b[0] === slug); if (!book) return;
   try { meta = await (await load(`d/${slug}/meta.json`)).json(); } catch { $("books").hidden = false; $("books").innerHTML = `<p class="hint" style="padding:0 12px 12px">${W.failed}</p>`; return; }
-  chosen = new Set(meta.comms.map((c, i) => c.en === "Rashi" ? i : -1).filter(i => i >= 0));
+  chosen = new Set(meta.comms.map((c, i) => c.en === "Rashi" || c.own ? i : -1).filter(i => i >= 0));
   if (!chosen.size && meta.comms.length) chosen.add(Math.max(0, meta.comms.findIndex(c => /Bartenura|Mishnah Berurah|Kessef|Penei Moshe/i.test(c.en))));
   trans = new Set(); $("cq").value = ""; $("pick").hidden = true; $("picked").hidden = $("rest").hidden = false; made = null;
   history.replaceState(null, "", "#" + slug); words();
@@ -81,6 +81,7 @@ const tag = x => ((x.en || x.name).toLowerCase().normalize("NFD").replace(/[^a-z
 function link() {
   const p = new URLSearchParams({ s: book[0] }), v = i => $(i).value;
   if (chosen.size) p.set("m", [...chosen].sort((a, b) => a - b).map(i => tag(meta.comms[i])).join("."));
+  else if (meta.comms.some(c => c.own)) p.set("m", "");              // (the author's own notes show unless they were taken off)
   if (trans.size) p.set("t", [...trans].sort((a, b) => a - b).map(i => tag(meta.trans[i])).join("."));
   if ($("ct").checked) p.set("en", 1);
   if (v("place") !== "foot") p.set("p", v("place"));
@@ -106,7 +107,7 @@ async function live(p) {
   book = all.books.find(b => b[0] === p.get("s")); if (!book) throw Error("no such sefer");
   meta = await (await load(`d/${book[0]}/meta.json`)).json();
   const pick = (k, list) => new Set((p.get(k) || "").split(".").filter(Boolean).map(x => list.findIndex(c => tag(c) === x)).filter(i => i >= 0));
-  chosen = pick("m", meta.comms); trans = pick("t", meta.trans); $("ct").checked = p.get("en") === "1";
+  chosen = p.has("m") ? pick("m", meta.comms) : new Set(meta.comms.map((c, i) => c.own ? i : -1).filter(i => i >= 0)); trans = pick("t", meta.trans); $("ct").checked = p.get("en") === "1";
   for (const [k, i] of [["p", "place"], ["f", "font"], ["cf", "cfont"]]) if ([...$(i).options].some(o => o.value === p.get(k))) $(i).value = p.get(k);
   const t = await make();
   window.SEFER = { blob: new Blob([t], { type: "text/html;charset=utf-8" }), name: fileName() };
@@ -140,14 +141,14 @@ async function make() {
   const off = cs.map((_, n) => `.no${n} .c${n}{display:none}`).join("") + `.tr{display:none}` + ts.map((_, n) => `.t${n} .tr${n}{display:block}`).join("");
   const nikud = /[\u05b0-\u05bb]/.test(main.slice(0, 2e5)), taamim = /[\u0591-\u05ae]/.test(main.slice(0, 2e5));
   const sources = [meta.source, ...cs.flatMap((i, n) => [`${meta.comms[i].en}: ${meta.comms[i].source}`, ...(E[n] ? [`${meta.comms[i].en}, English: ${meta.comms[i].tr.source}`] : [])]), ...ts.map(i => meta.trans[i].source)];
-  const id = [book[0], ...cs.map(i => tag(meta.comms[i])), "t", ...ts.map(i => tag(meta.trans[i]))].join("-"), hd = ui === "he" ? "rtl" : "ltr", sub = names.length ? "עם " + (names.length < 5 ? names.join(", ").replace(/, ([^,]*)$/, " ו$1") : `${names.length} מפרשים`) : "";
+  const id = [book[0], ...cs.map(i => tag(meta.comms[i])), "t", ...ts.map(i => tag(meta.trans[i]))].join("-"), hd = ui === "he" ? "rtl" : "ltr", sub = meta.ltr ? (names.length ? `with ${names.join(", ").toLowerCase()}` : "") : names.length ? "עם " + (names.length < 5 ? names.join(", ").replace(/, ([^,]*)$/, " ו$1") : `${names.length} מפרשים`) : "";
   const BOOK = { id, book: book[0], ui, link: link(), words: [L.text], comms: names, tr: ts.map(i => meta.trans[i].name), font: $("font").value, cfont: $("cfont").value, place: $("place").value, ct: has ? 1 : 0 };
   return `<!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(book[2])}</title><style>${faces}${css}${mcss}${fcss}${off}</style></head><body class="under ct${has ? 1 : 0}${ts.length ? " t0" : ""}">
-<div id="bar"><span><button id="go" type="button" aria-label="${L.contents}">☰</button><button id="fb" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></span><p><small>${esc(book[1])}</small><b id="at"></b></p><span><button id="mk" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button id="opt" type="button" aria-label="${L.choices}">⚙</button></span></div>
-<header><h1>${esc(book[1])}</h1>${sub ? `<p>${esc(sub)}</p>` : ""}</header>
-${intros.map(([h, ps]) => `<section class="intro"><h2>${esc(h)}</h2>${paras(ps)}</section>`).join("")}<main>${main}</main>
+<div id="bar"><span><button id="go" type="button" aria-label="${L.contents}">☰</button><button id="fb" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></span><p><small>${esc(book[meta.ltr ? 2 : 1])}</small><b id="at"></b></p><span><button id="mk" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button id="opt" type="button" aria-label="${L.choices}">⚙</button></span></div>
+<header><h1${meta.ltr ? ' dir="ltr"' : ""}>${esc(book[meta.ltr ? 2 : 1])}</h1>${sub ? `<p>${esc(sub)}</p>` : ""}</header>
+${intros.map(([h, ps]) => `<section class="intro"><h2>${esc(h)}</h2>${paras(ps)}</section>`).join("")}<main${meta.ltr ? ' lang="en" dir="ltr"' : ""}>${main}</main>
 <footer dir="ltr"><p dir="${hd}" class="buy"><a target="_blank" rel="noopener" href="${esc(order())}">${W.order}</a></p><p>${sources.map(esc).join("<br>")}</p><p dir="${hd}">${L.made}</p></footer>
 <div id="foot" hidden><div id="grip" role="separator" aria-orientation="horizontal" aria-label="${L.drag}" tabindex="0"><div id="tabs" role="tablist">${names.length > 1 ? `<button type="button" role="tab" data-t="-1">${L.all}</button>` : ""}${names.map((x, n) => `<button type="button" role="tab" data-t="${n}">${esc(x)}</button>`).join("")}</div></div><div id="layer" data-none="${L.none}"></div></div>
 <div id="panel" class="sheet" hidden><div>${toc.join("")}</div></div>
