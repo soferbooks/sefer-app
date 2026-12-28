@@ -121,13 +121,15 @@ async function make() {
     ...cs.map(i => unzip(`${dir}c${i}.gz`)), ...cs.map(i => ct && meta.comms[i].tr ? unzip(`${dir}e${i}.gz`) : null), ...ts.map(i => unzip(dir + meta.trans[i].f))]);
   const C = rest.slice(0, cs.length), E = rest.slice(cs.length, 2 * cs.length), T = rest.slice(2 * cs.length), names = cs.map(i => meta.comms[i].he), out = [], toc = [];
   let part = "", pn = 0, open = false;
+  // (the numbers of the author's own notes: only with the notes)
+  const own = cs.findIndex(i => meta.comms[i].own), nums = t => t.replace(/<sup class="fn">(\d+)<\/sup>/g, own < 0 ? "" : `<sup class="fn f${own}">$1</sup>`);
   const paras = x => x.map(p => `<p>${p}</p>`).join("");
   text.forEach(([label, t, sec, big, low, short], k) => {
     if (big || low) { out.push((open ? "</article>" : "") + "<article>"); open = true; }
     if (big) { part = big; out.push(`<h2 id="s${k}">${esc(big)}</h2>`); toc.push(low ? `<h4>${esc(big)}</h4>` : `<h4><a href="#s${k}">${esc(big)}</a></h4>`); }
     if (low) { pn++; out.push(`<h3 id="p${pn}">${esc(low)}</h3>`); toc.push(`<a href="#p${pn}"${(short || low).length > 6 ? ' class="long"' : ""}>${esc(short || low)}</a>`); }
     const id = "v" + k, at = sec + (label ? (sec ? ", " : "") + label : "");
-    out.push(`<p class="v" id="${id}" data-c="${pn}" data-n="${esc(label)}" data-at="${esc(at)}"><span class="n">${esc(label)}</span> <span>${t}</span></p>`);
+    out.push(`<p class="v" id="${id}" data-c="${pn}" data-n="${esc(label)}" data-at="${esc(at)}"><span class="n">${esc(label)}</span> <span>${nums(t)}</span></p>`);
     T.forEach((x, n) => { if (x[k]) { const m = meta.trans[ts[n]]; out.push(`<div class="tr tr${n}" lang="${m.lang}" dir="${m.rtl ? "rtl" : "ltr"}">${x[k]}</div>`); } });
     C.forEach((x, n) => {
       const h = x[k], e = E[n] && E[n][k]; if (!h && !e) return;
@@ -138,7 +140,7 @@ async function make() {
   const allNames = meta.comms.map(c => c.he), intros = intro.filter(([h]) => { const who = allNames.find(n => h.startsWith(n + ":")); return !who || names.includes(who); });
   const main = out.join("\n") + (open ? "</article>" : ""), has = cs.some((_, n) => E[n]), opt = (l, v) => `<option value="${esc(v)}">${esc(l)}</option>`, fi = ui === "he" ? 1 : 0;
   const faces = fonts.map(([en, , a, b]) => `@font-face{font-family:"${en}";font-weight:400;src:url(data:font/woff2;base64,${a}) format("woff2")}@font-face{font-family:"${en}";font-weight:700;src:url(data:font/woff2;base64,${b}) format("woff2")}`).join("");
-  const off = cs.map((_, n) => `.no${n} .c${n}{display:none}`).join("") + `.tr{display:none}` + ts.map((_, n) => `.t${n} .tr${n}{display:block}`).join("");
+  const off = cs.map((_, n) => `.no${n} .c${n},.no${n} .f${n}{display:none}`).join("") + `.tr{display:none}` + ts.map((_, n) => `.t${n} .tr${n}{display:block}`).join("");
   const nikud = /[\u05b0-\u05bb]/.test(main.slice(0, 2e5)), taamim = /[\u0591-\u05ae]/.test(main.slice(0, 2e5));
   const sources = [meta.source, ...cs.flatMap((i, n) => [`${meta.comms[i].en}: ${meta.comms[i].source}`, ...(E[n] ? [`${meta.comms[i].en}, English: ${meta.comms[i].tr.source}`] : [])]), ...ts.map(i => meta.trans[i].source)];
   const id = [book[0], ...cs.map(i => tag(meta.comms[i])), "t", ...ts.map(i => tag(meta.trans[i]))].join("-"), hd = ui === "he" ? "rtl" : "ltr", sub = meta.ltr ? (names.length ? `with ${names.join(", ").toLowerCase()}` : "") : names.length ? "עם " + (names.length < 5 ? names.join(", ").replace(/, ([^,]*)$/, " ו$1") : `${names.length} מפרשים`) : "";
