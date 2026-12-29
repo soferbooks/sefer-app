@@ -11,7 +11,9 @@ function top(){var a=0,b=V.length-1;while(a<b){var m=(a+b)>>1;if(end(m)>72)b=m;e
 function has(v,n){return n<0?o.on.some(function(x,i){return x&&$("c"+i+"-"+v.id)}):!!$("c"+n+"-"+v.id)}
 function notes(v){var ns=o.tab<0?BOOK.comms.map(function(x,i){return i}).filter(function(i){return o.on[i]}):[o.tab];
 return ns.map(function(n){var c=$("c"+n+"-"+v.id);if(!c)return"";return (o.tab<0?'<span class="who">'+BOOK.comms[n]+"</span> ":"")+c.lastElementChild.outerHTML}).join("")}
-function draw(force){if(o.place!=="foot"||!N)return;var vs=V.filter(function(v){return seen.has(v)}),got=vs.filter(function(v){return has(v,o.tab)});
+// (moving the bar covers verses, and must never empty it: what it shows stays until the reader scrolls on)
+var held=null;
+function draw(force){if(o.place!=="foot"||!N)return;if(held!==null&&Math.abs(w.scrollY-held)>40)held=null;var vs=V.filter(function(v){return seen.has(v)}),old=held!==null&&shown.split(":")[0]==o.tab?shown.split(":")[1].split(","):[],got=V.filter(function(v){return (seen.has(v)||old.indexOf(v.id)>=0)&&has(v,o.tab)});
 each($("tabs").children,function(b){var n=+b.getAttribute("data-t");b.setAttribute("aria-selected",n===o.tab);b.className=vs.some(function(v){return has(v,n)})?"":"none"});
 var key=o.tab+":"+got.map(function(v){return v.id}).join();if(key===shown&&!force)return;
 var f=L.querySelector(".note"),same=f&&got[0]&&shown.split(":")[0]==o.tab&&f.getAttribute("data-i")===got[0].id,y=L.scrollTop;shown=key;
@@ -19,7 +21,7 @@ L.innerHTML=got.length?got.map(function(v){return '<div class="note" data-i="'+v
 function watch(){if(io)io.disconnect();seen.clear();if(o.place!=="foot"||!N){M.style.paddingBottom="";return}var h=B.hidden?0:B.offsetHeight;M.style.paddingBottom=h+80+"px";
 io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.isIntersecting?"add":"delete"](e.target)});draw()},{rootMargin:"-70px 0px -"+Math.round(h+4)+"px 0px"});V.forEach(function(v){io.observe(v)})}
 function height(h){o.h=h===null?null:Math.max(0,Math.min(h/w.innerHeight,.75));L.style.height=o.h===null?"":o.h*w.innerHeight+"px";L.style.padding=o.h!==null&&o.h*w.innerHeight<14?"0":""}
-function settle(){if(o.h!==null&&o.h*w.innerHeight<28)height(0);save();watch()}
+function settle(){if(o.h!==null&&o.h*w.innerHeight<28)height(0);save();held=w.scrollY;watch()}
 function many(){return o.on.filter(Boolean).length>1}
 function look(first){var e=top(),y=e&&e.getBoundingClientRect().top;if(o.tab<0?!many():!o.on[o.tab]){var i=o.on.indexOf(1);o.tab=many()?-1:Math.max(i,0)}
 M.className=o.place+" ct"+o.ct+o.on.map(function(x,n){return x?"":" no"+n}).join("")+(o.tr<0?"":" t"+o.tr);M.style.setProperty("--z",o.size);M.style.setProperty("--f",'"'+o.font+'"');M.style.setProperty("--g",'"'+o.cfont+'"');B.hidden=o.place!=="foot"||o.on.indexOf(1)<0;
@@ -55,7 +57,7 @@ each(d.querySelectorAll("[data-live]"),function(x){x.hidden=x.getAttribute("data
 if(w.SEFER){$("dl").onclick=function(){var a=d.createElement("a");a.href=URL.createObjectURL(SEFER.blob);a.download=SEFER.name;M.append(a);a.click();a.remove()};
 $("cp").onclick=function(){var b=this,t=b.textContent;navigator.clipboard.writeText(BOOK.link).then(function(){b.textContent=b.getAttribute("data-done");setTimeout(function(){b.textContent=t},1800)}).catch(function(){prompt("",BOOK.link)})}}
 function where(){var e=top();var a=$("at"),x=e&&w.scrollY>100?e.getAttribute("data-at"):"";if(a.textContent===x)return;a.textContent=x;a.style.fontSize="";if(a.scrollWidth>a.clientWidth)a.style.fontSize=Math.max(11,Math.floor(17*a.clientWidth/a.scrollWidth*2)/2)+"px"}
-var T,F=0,ready=0;w.addEventListener("scroll",function(){if(!F)F=requestAnimationFrame(function(){F=0;where()});clearTimeout(T);T=setTimeout(function(){if(!ready)return;var e=top();o.at=w.scrollY>200&&e?[e.id,Math.round(e.getBoundingClientRect().top)]:null;save()},250)},{passive:true});
+var T,F=0,ready=0;w.addEventListener("scroll",function(){if(!F)F=requestAnimationFrame(function(){F=0;where()});clearTimeout(T);T=setTimeout(function(){if(!ready)return;if(held!==null)draw();var e=top();o.at=w.scrollY>200&&e?[e.id,Math.round(e.getBoundingClientRect().top)]:null;save()},250)},{passive:true});
 w.addEventListener("resize",function(){if(o.h)height(o.h*w.innerHeight);watch()});
 marks();if(o.h!==null)height(o.h*w.innerHeight);look(1);
 function back(){var e=!location.hash&&o.at&&$(o.at[0]);if(e)w.scrollTo(0,w.scrollY+e.getBoundingClientRect().top-o.at[1]);where()}
